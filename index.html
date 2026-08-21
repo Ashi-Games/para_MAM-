@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños Reina Miriam! 👑</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #0e0b06;
+  --stone:   #1c1608;
+  --gold:    #D4AF37;
+  --gold2:   #f5e07a;
+  --gold3:   #8B6914;
+  --crimson: #8B0000;
+  --cream:   #FFF8E7;
+  --muted:   rgba(255,248,231,0.55);
+  --glow-g:  rgba(212,175,55,0.55);
+  --glow-r:  rgba(139,0,0,0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--black);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ── TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(212,175,55,0.015) 2px, rgba(212,175,55,0.015) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212,175,55,0.015) 2px, rgba(212,175,55,0.015) 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+section { position: relative; z-index: 2; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ornamental top border */
+#hero::before {
+  content: '❧ ✦ ❧';
+  position: absolute;
+  top: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold3);
+  font-size: 1.2rem;
+  letter-spacing: 0.5rem;
+  opacity: 0.6;
+}
+
+/* Vertical gold lines */
+#hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(212,175,55,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212,175,55,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.crown {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  filter: drop-shadow(0 0 20px var(--glow-g));
+  animation: crown-float 3s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes crown-float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-16px) rotate(3deg); }
+}
+
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold3);
+  margin-bottom: 1rem;
+  position: relative; z-index: 1;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--cream);
+  text-shadow: 0 0 40px rgba(212,175,55,0.3);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+  position: relative; z-index: 1;
+}
+
+.hero-nombre {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3rem, 12vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--gold3) 0%, var(--gold) 30%, var(--gold2) 55%, var(--gold) 75%, var(--gold3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px var(--glow-g));
+  animation: shimmer-name 4s ease-in-out infinite alternate;
+  margin-bottom: 1.2rem;
+  position: relative; z-index: 1;
+}
+@keyframes shimmer-name {
+  from { filter: drop-shadow(0 0 20px rgba(212,175,55,0.4)); }
+  to   { filter: drop-shadow(0 0 60px rgba(212,175,55,0.9)) drop-shadow(0 0 100px rgba(212,175,55,0.3)); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, var(--crimson), #5c0000);
+  border: 1px solid var(--gold3);
+  color: var(--gold2);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 600;
+  padding: 0.6rem 2rem;
+  border-radius: 4px;
+  box-shadow: 0 0 30px var(--glow-r), 0 0 60px rgba(139,0,0,0.2);
+  animation: badge-glow 2.5s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes badge-glow {
+  0%,100% { box-shadow: 0 0 20px var(--glow-r); }
+  50%      { box-shadow: 0 0 50px var(--glow-r), 0 0 80px rgba(212,175,55,0.2); }
+}
+
+.hero-divider {
+  margin: 1.5rem auto 0;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold3), transparent);
+  position: relative; z-index: 1;
+}
+.hero-divider::before {
+  content: '✦';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  color: var(--gold);
+  font-size: 0.8rem;
+  background: var(--black);
+  padding: 0 0.5rem;
+}
+
+/* ══════════════════════════════
+   SHARED
+══════════════════════════════ */
+.sec-pad { padding: 5rem 1.5rem; }
+.inner { max-width: 860px; margin: 0 auto; }
+
+.sec-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.2rem, 3.5vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--glow-g);
+}
+
+.gold-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold3), var(--gold), var(--gold3), transparent);
+  margin: 0 0 2.5rem;
+  position: relative;
+}
+.gold-rule::after {
+  content: '👑';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1rem;
+  background: var(--stone);
+  padding: 0 0.6rem;
+}
+
+/* ══════════════════════════════
+   MENSAJE
+══════════════════════════════ */
+#mensaje { background: var(--stone); border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15); }
+
+.msg-card {
+  position: relative;
+  padding: 2.5rem;
+  border-radius: 6px;
+  background: rgba(212,175,55,0.04);
+  overflow: hidden;
+}
+
+/* ornamental corners */
+.msg-card::before, .msg-card::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold3);
+  border-style: solid;
+  opacity: 0.5;
+}
+.msg-card::before { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.msg-card::after  { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.msg-card p {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: rgba(255,248,231,0.85);
+  font-family: 'Nunito', sans-serif;
+}
+
+.msg-card .firma {
+  margin-top: 1.5rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════
+   FOTOS CARRUSEL
+══════════════════════════════ */
+#fotos { background: var(--black); }
+
+.carousel-wrapper { position: relative; max-width: 700px; margin: 0 auto; }
+
+.carousel-outer {
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--gold3);
+  box-shadow: 0 0 50px rgba(212,175,55,0.15), 0 0 100px rgba(139,0,0,0.1);
+  /* ornamental double border effect */
+  outline: 3px solid rgba(212,175,55,0.08);
+  outline-offset: 6px;
+}
+
+.carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+.carousel-slide {
+  min-width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #1c1608, #2a1f08);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 0.8rem;
+  overflow: hidden;
+}
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.slide-ph { text-align: center; color: var(--gold3); }
+.slide-ph .icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; filter: drop-shadow(0 0 10px var(--glow-g)); }
+.slide-ph p { font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.1em; }
+
+.c-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(14,11,6,0.85);
+  border: 1px solid var(--gold3);
+  width: 46px; height: 46px; border-radius: 3px;
+  color: var(--gold); font-size: 1.4rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10; transition: all 0.2s; backdrop-filter: blur(4px);
+}
+.c-btn:hover { background: rgba(212,175,55,0.15); box-shadow: 0 0 20px var(--glow-g); }
+.c-btn.prev { left: -24px; }
+.c-btn.next { right: -24px; }
+
+.c-dots { display: flex; justify-content: center; gap: 8px; margin-top: 1.2rem; }
+.c-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold3); opacity: 0.4; border: none; cursor: pointer; transition: all 0.3s;
+}
+.c-dot.active { opacity: 1; background: var(--gold); box-shadow: 0 0 10px var(--glow-g); transform: scale(1.4); }
+
+/* ══════════════════════════════
+   40 AÑOS DEL TRONO
+══════════════════════════════ */
+#trono {
+  background: var(--stone);
+  text-align: center;
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(212,175,55,0.15);
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+}
+
+#trono::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(212,175,55,0.07) 0%, transparent 70%);
+}
+
+.trono-inner { position: relative; z-index: 1; }
+
+.trono-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(6rem, 22vw, 14rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--gold2) 0%, var(--gold) 40%, var(--gold3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px var(--glow-g));
+  animation: trono-glow 3s ease-in-out infinite alternate;
+}
+@keyframes trono-glow {
+  from { filter: drop-shadow(0 0 30px rgba(212,175,55,0.5)); }
+  to   { filter: drop-shadow(0 0 80px rgba(212,175,55,0.9)) drop-shadow(0 0 140px rgba(212,175,55,0.3)); }
+}
+
+.trono-label {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  color: var(--gold2);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  text-shadow: 0 0 20px var(--glow-g);
+}
+
+.trono-quote {
+  margin-top: 2rem;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+  line-height: 1.9;
+}
+.trono-quote strong {
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+}
+
+/* ══════════════════════════════
+   CORAZÓN SERRANO
+══════════════════════════════ */
+#serrano { padding: 5rem 1.5rem; background: var(--black); }
+
+.canciones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.cancion-card {
+  background: rgba(212,175,55,0.04);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: 6px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.25s;
+  cursor: default;
+}
+.cancion-card:hover {
+  background: rgba(212,175,55,0.09);
+  border-color: var(--gold3);
+  transform: translateX(6px);
+  box-shadow: -4px 0 0 var(--gold3);
+}
+
+.cancion-num {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: var(--gold3);
+  min-width: 2rem;
+  text-align: center;
+}
+
+.cancion-info { flex: 1; }
+.cancion-titulo {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--cream);
+  line-height: 1.3;
+}
+.cancion-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  letter-spacing: 0.05em;
+}
+.cancion-icon { font-size: 1.4rem; opacity: 0.6; }
+
+/* ══════════════════════════════
+   SORPRESA
+══════════════════════════════ */
+#sorpresa {
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background: var(--stone);
+  border-top: 1px solid rgba(212,175,55,0.15);
+}
+
+.btn-sorpresa {
+  background: linear-gradient(135deg, var(--gold3), var(--gold), var(--gold3));
+  color: var(--black);
+  border: none;
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 1rem 2.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 30px var(--glow-g), 0 4px 20px rgba(0,0,0,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-sorpresa:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 50px var(--glow-g), 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.sorpresa-msg {
+  display: none;
+  margin-top: 2.5rem;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--glow-g);
+  animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  line-height: 1.8;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.video-wrap {
+  display: none;
+  margin-top: 2rem;
+}
+.video-wrap video {
+  width: 100%; max-width: 540px;
+  border-radius: 6px;
+  border: 1px solid var(--gold3);
+  box-shadow: 0 0 50px rgba(212,175,55,0.2);
+}
+
+/* ══════════════════════════════
+   MÚSICA BTN
+══════════════════════════════ */
+#btn-musica {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 1000;
+  background: linear-gradient(135deg, var(--crimson), #5c0000);
+  border: 1px solid var(--gold3);
+  color: var(--gold2);
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1.3rem;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--glow-r), 0 4px 16px rgba(0,0,0,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#btn-musica:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 35px var(--glow-r), 0 0 60px rgba(212,175,55,0.15);
+}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--black);
+  border-top: 1px solid rgba(212,175,55,0.15);
+  position: relative; z-index: 2;
+}
+
+.footer-ornament {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--gold3);
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+footer p {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+footer span { color: var(--gold); }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 600px) {
+  .c-btn.prev { left: 4px; }
+  .c-btn.next { right: 4px; }
+  .msg-card { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<audio id="intro-audio" loop>
+  <source src="mix_corazon.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="cv"></canvas>
+
+<button id="btn-musica" onclick="toggleMusica()">🎵 Reproducir música</button>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div style="position:relative;z-index:2;width:100%;">
+    <span class="crown">👑</span>
+    <p class="hero-eyebrow">✦ El día más especial del reino ✦</p>
+    <p class="hero-title">¡Feliz Cumpleaños</p>
+    <h1 class="hero-nombre">Miriam!</h1>
+    <div class="hero-badge">⚔️ &nbsp;40 Años Reinando&nbsp; ⚔️</div>
+    <div class="hero-divider"></div>
+  </div>
+</section>
+
+<!-- ══ MENSAJE ══ -->
+<section id="mensaje" class="sec-pad">
+  <div class="inner">
+    <div class="gold-rule"></div>
+    <h2 class="sec-title">Un Mensaje para la Reina</h2>
+    <div class="msg-card">
+      <p>
+  Querida mamá,<br><br>
+
+Hoy celebramos tus <strong style="color:var(--gold);">40 años</strong>, pero sobre todo celebramos la hermosa persona que eres y la suerte que tenemos de tenerte en nuestras vidas. <br><br>
+
+Eres el corazón de nuestra familia, esa mujer fuerte que siempre encuentra la manera de seguir adelante, incluso cuando las cosas no son fáciles. Para nosotros eres una verdadera reina: con la valentía de Daenerys, la alegría de las canciones de Corazón Serrano que tanto disfrutas y esa emoción tan tuya con la que vives cada película hindú. <br><br>
+
+Gracias, mamá, por cada abrazo, cada consejo, cada sacrificio y por todo el amor que nos has dado a lo largo de estos años. Muchas de las cosas bonitas que somos hoy llevan un poquito de ti. <br><br>
+
+Deseo de todo corazón que esta nueva etapa de tu vida esté llena de salud, alegrías, momentos inolvidables y muchos sueños cumplidos. Te mereces todo lo bonito que la vida pueda regalarte. <br><br>
+
+Hoy es tu día. Disfrútalo, sonríe mucho y nunca olvides cuánto te queremos. ❤️ <br><br>
+
+<strong>¡Feliz cumpleaños, mamá! 👑🌸</strong>
+
+</p>
+
+<p class="firma">— Con todo el amor de tu familia ✦</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOTOS ══ -->
+<section id="fotos" class="sec-pad">
+  <div class="inner">
+    <h2 class="sec-title">Nuestras Fotos Favoritas 📸</h2>
+    <div class="carousel-wrapper">
+      <div class="carousel-outer">
+        <div class="carousel-track" id="track">
+
+              <div class="carousel-slide">
+            <img src="mama.jpeg" alt="Foto de Miriam">
+          </div>
+          <div class="carousel-slide">
+            <img src="mama_e_hijo.jpeg" alt="Foto de Miriam">
+          </div>
+          <div class="carousel-slide">
+            <img src="playa.jpeg" alt="Foto de Miriam">
+          </div>
+          <div class="carousel-slide">
+            <img src="recuerdo.jpeg" alt="Foto de Miriam">
+          </div>
+
+        </div>
+      </div>
+      <button class="c-btn prev" onclick="moveCarousel(-1)">‹</button>
+      <button class="c-btn next" onclick="moveCarousel(1)">›</button>
+      <div class="c-dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 40 AÑOS DEL TRONO ══ -->
+<section id="trono">
+  <div class="trono-inner">
+    <div class="trono-num">40</div>
+    <p class="trono-label">⚔️ Años del Trono ⚔️</p>
+    <p class="trono-quote">
+      <strong>"Cuando seas reina, nunca lo olvides."</strong><br>
+      Tú nunca lo olvidaste, mamá — llevas 40 años siendo la reina de este hogar
+      y de todos nuestros corazones. 👑
+    </p>
+  </div>
+</section>
+
+<!-- ══ CORAZÓN SERRANO ══ -->
+<section id="serrano" class="sec-pad">
+  <div class="inner">
+    <h2 class="sec-title">🎵 Sus Canciones Favoritas</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:2rem;font-size:0.95rem;letter-spacing:0.04em;">
+      Las canciones que suenan cuando la jefa está feliz 💃
+    </p>
+
+    <div class="cancion-card" onclick="reproducir('2_cervecitas.mp3', this)">
+  <audio src="2_cervecitas.mp3"></audio>
+  <span class="cancion-num">I</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">2 Cervecitas</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+
+<div class="cancion-card" onclick="reproducir('4_mentiras.mp3', this)">
+  <audio src="4_mentiras.mp3"></audio>
+  <span class="cancion-num">II</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">4 Mentiras</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+
+<div class="cancion-card" onclick="reproducir('borracha.mp3', this)">
+  <audio src="borracha.mp3"></audio>
+  <span class="cancion-num">III</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">Borracha</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+
+<div class="cancion-card" onclick="reproducir('hasta_la_raiz.mp3', this)">
+  <audio src="hasta_la_raiz.mp3"></audio>
+  <span class="cancion-num">IV</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">Hasta La Raíz</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+
+<div class="cancion-card" onclick="reproducir('no_eres_unico.mp3', this)">
+  <audio src="no_eres_unico.mp3"></audio>
+  <span class="cancion-num">V</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">No Eres Único</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+
+<div class="cancion-card" onclick="reproducir('olvidame.mp3', this)">
+  <audio src="olvidame.mp3"></audio>
+  <span class="cancion-num">VI</span>
+  <div class="cancion-info">
+    <p class="cancion-titulo">olvidame 🎵</p>
+    <p class="cancion-label">Corazón Serrano</p>
+  </div>
+  <span class="cancion-icon">🎶</span>
+</div>
+        <span class="cancion-icon">✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SORPRESA ══ -->
+<section id="sorpresa">
+  <div class="inner">
+    <h2 class="sec-title">🎁 Una Sorpresa para la Reina</h2>
+    <button class="btn-sorpresa" onclick="mostrarSorpresa()">✦ Abrir Tu Regalo ✦</button>
+    <div class="sorpresa-msg" id="sorpresa-msg">
+      👑 ¡Feliz Cumpleaños, Reina Miriam! 👑<br>
+      ¡40 años de amor, fuerza y magia pura!<br>
+      ¡Que el trono sea tuyo para siempre! ⚔️✨
+    </div>
+    <div class="video-wrap" id="video-wrap">
+      <video src="eidan.mp4" controls></video>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p class="footer-ornament">❧ ✦ ❧</p>
+  <p>Hecho con <span>♛</span> para la Reina Miriam — 40 años de puro amor</p>
+</footer>
+
+<script>
+// ── PARTÍCULAS (pétalos + estrellas) ──
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W, H;
+
+function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+// Estrellas de fondo
+const stars = [];
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random()*2000, y: Math.random()*2000,
+    r: Math.random()*1.2+0.2,
+    a: Math.random()*0.5+0.1,
+    da: (Math.random()-0.5)*0.008
+  });
+}
+
+// Confeti dorado
+let confetti = [];
+class Petal {
+  constructor(x, y) {
+    this.x = x != null ? x : Math.random()*W;
+    this.y = y != null ? y : -10;
+    this.r = Math.random()*7+3;
+    this.color = ['#D4AF37','#f5e07a','#8B6914','#ffffff','#8B0000'][Math.floor(Math.random()*5)];
+    this.vx = (Math.random()-0.5)*4;
+    this.vy = Math.random()*3+1.5;
+    this.spin = (Math.random()-0.5)*8;
+    this.angle = Math.random()*360;
+    this.alpha = 1;
+    this.circle = Math.random()>0.4;
+  }
+  update() {
+    this.x+=this.vx; this.y+=this.vy;
+    this.vy+=0.06; this.angle+=this.spin;
+    if(this.y>H) this.alpha=0;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha=this.alpha;
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.angle*Math.PI/180);
+    ctx.fillStyle=this.color;
+    if(this.circle){ ctx.beginPath(); ctx.arc(0,0,this.r,0,Math.PI*2); ctx.fill(); }
+    else { ctx.fillRect(-this.r/2,-this.r/2,this.r,this.r*1.5); }
+    ctx.restore();
+  }
+}
+
+function launch(n,x,y) {
+  for(let i=0;i<n;i++) setTimeout(()=>confetti.push(new Petal(x,y)), i*6);
+}
+
+function loop() {
+  ctx.clearRect(0,0,W,H);
+  // draw stars
+  stars.forEach(s=>{
+    s.a+=s.da;
+    if(s.a<0.05||s.a>0.6) s.da*=-1;
+    ctx.beginPath();
+    ctx.arc(s.x%W, s.y%H, s.r, 0, Math.PI*2);
+    ctx.fillStyle=`rgba(212,175,55,${s.a})`;
+    ctx.fill();
+  });
+  confetti=confetti.filter(c=>c.alpha>0);
+  confetti.forEach(c=>{c.update();c.draw();});
+  requestAnimationFrame(loop);
+}
+loop();
+setTimeout(()=>launch(80), 800);
+
+// ── CAROUSEL ──
+let cur=0;
+const track=document.getElementById('track');
+const total=track.children.length;
+const dotsEl=document.getElementById('dots');
+
+for(let i=0;i<total;i++){
+  const d=document.createElement('button');
+  d.className='c-dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  cur=(n+total)%total;
+  track.style.transform=`translateX(-${cur*100}%)`;
+  document.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+function moveCarousel(d){goTo(cur+d);}
+setInterval(()=>moveCarousel(1),4500);
+
+let sx=0;
+track.parentElement.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+track.parentElement.addEventListener('touchend',e=>{
+  const diff=sx-e.changedTouches[0].clientX;
+  if(Math.abs(diff)>40) moveCarousel(diff>0?1:-1);
+});
+
+// ── SORPRESA ──
+function mostrarSorpresa(){
+  const msg=document.getElementById('sorpresa-msg');
+  const vid=document.getElementById('video-wrap');
+  msg.style.display='block'; vid.style.display='block';
+  msg.style.animation='none'; msg.offsetHeight;
+  msg.style.animation='pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+  launch(200);
+}
+
+// ── MÚSICA ──
+const audio=document.getElementById('intro-audio');
+function toggleMusica(){
+  const btn=document.getElementById('btn-musica');
+  if(audio.paused){audio.play();btn.textContent='🔇 Pausar música';}
+  else{audio.pause();btn.textContent='🎵 Reproducir música';}
+}
+
+let cardActiva = null;
+
+function reproducir(src, card) {
+  const audio = card.querySelector('audio');
+
+  // Si hay otra canción sonando, la pausa
+  if (cardActiva && cardActiva !== card) {
+    cardActiva.querySelector('audio').pause();
+    cardActiva.querySelector('.cancion-icon').textContent = '🎶';
+    cardActiva.style.borderColor = '';
+  }
+
+  if (audio.paused) {
+    audio.play();
+    card.querySelector('.cancion-icon').textContent = '⏸️';
+    card.style.borderColor = 'var(--gold)';
+    cardActiva = card;
+  } else {
+    audio.pause();
+    card.querySelector('.cancion-icon').textContent = '🎶';
+    card.style.borderColor = '';
+    cardActiva = null;
+  }
+}
+</script>
+</body>
+</html>
